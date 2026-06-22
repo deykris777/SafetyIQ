@@ -118,8 +118,8 @@ export default function TimelineScrubber({
             pointerEvents:'none',
           }}
         >
-          <div style={{ width:2, height:8, background:'#ff7b72', borderRadius:1 }}/>
-          <span style={{ fontSize:8, fontWeight:700, color:'#ff7b72', whiteSpace:'nowrap', marginTop:1 }}>
+          <div style={{ width:2, height:8, background:'var(--risk-critical)', borderRadius:1 }}/>
+          <span style={{ fontSize:8, fontWeight:700, color:'var(--risk-critical)', whiteSpace:'nowrap', marginTop:1 }}>
             ⚠ T{compoundTick}
           </span>
         </div>
@@ -137,8 +137,8 @@ export default function TimelineScrubber({
             pointerEvents:'none',
           }}
         >
-          <div style={{ width:2, height:8, background:'#d29922', borderRadius:1 }}/>
-          <span style={{ fontSize:8, fontWeight:700, color:'#d29922', whiteSpace:'nowrap', marginTop:1 }}>
+          <div style={{ width:2, height:8, background:'var(--risk-medium)', borderRadius:1 }}/>
+          <span style={{ fontSize:8, fontWeight:700, color:'var(--risk-medium)', whiteSpace:'nowrap', marginTop:1 }}>
             💥 T{baselineTick}
           </span>
         </div>
@@ -156,7 +156,7 @@ export default function TimelineScrubber({
               pointerEvents:'none',
             }}
           >
-            <span style={{ fontSize:8, color:'rgba(63,185,80,0.8)', fontFamily:'JetBrains Mono, monospace', fontWeight:600, marginTop:10 }}>
+            <span style={{ fontSize:8, color:'var(--risk-low)', fontFamily:'JetBrains Mono, monospace', fontWeight:600, marginTop:10 }}>
               ← {leadTime}m lead time →
             </span>
           </div>

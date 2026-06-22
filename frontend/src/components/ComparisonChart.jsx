@@ -15,29 +15,29 @@ function CustomTooltip({ active, payload, label }) {
   const score = payload.find(p => p.dataKey === 'incident_zone_score')
   return (
     <div style={{
-      background:'rgba(6,10,16,0.95)', border:'1px solid rgba(255,255,255,0.12)',
-      borderRadius:8, padding:'8px 12px', fontSize:11,
+      background:'rgba(6,10,16,0.96)', border:'1px solid var(--border-accent)',
+      borderRadius:10, padding:'8px 12px', fontSize:11, boxShadow:'0 4px 16px rgba(0,0,0,0.5)'
     }}>
-      <div style={{ fontFamily:'JetBrains Mono, monospace', fontWeight:700, marginBottom:6, color:'#e6edf3' }}>
+      <div style={{ fontFamily:'JetBrains Mono, monospace', fontWeight:700, marginBottom:6, color:'var(--text-primary)' }}>
         T+{String(label).padStart(2,'0')}m
       </div>
       {lel && (
-        <div style={{ color: lel.value >= 100 ? '#ff7b72' : lel.value >= 70 ? '#f85149' : '#d29922' }}>
+        <div style={{ color: lel.value >= 100 ? 'var(--risk-critical)' : lel.value >= 70 ? 'var(--risk-high)' : 'var(--risk-medium)' }}>
           Gas: {lel.value?.toFixed(1)}% LEL
         </div>
       )}
       {score && (
-        <div style={{ color:'#60a5fa', marginTop:2 }}>
+        <div style={{ color:'var(--accent-blue)', marginTop:2 }}>
           Risk score: {score.value?.toFixed(0)}/100
         </div>
       )}
       {label === COMPOUND_TICK && (
-        <div style={{ color:'#ff7b72', fontWeight:700, marginTop:4, fontSize:10 }}>
+        <div style={{ color:'var(--risk-critical)', fontWeight:700, marginTop:4, fontSize:10 }}>
           ⚠ COMPOUND ALERT FIRED
         </div>
       )}
       {label === BASELINE_TICK && (
-        <div style={{ color:'#d29922', fontWeight:700, marginTop:4, fontSize:10 }}>
+        <div style={{ color:'var(--risk-medium)', fontWeight:700, marginTop:4, fontSize:10 }}>
           💥 THRESHOLD BREACH
         </div>
       )}
@@ -81,23 +81,23 @@ export default function ComparisonChart({ fullTimeline, currentTick, scenarioInf
       {/* Legend */}
       <div className="chart-legend">
         <div className="legend-item">
-          <div className="legend-line" style={{ background:'#f59e0b' }}/>
+          <div className="legend-line" style={{ background:'var(--risk-medium)' }}/>
           Gas Concentration (% LEL)
         </div>
         <div className="legend-item">
-          <div className="legend-line" style={{ background:'#60a5fa' }}/>
+          <div className="legend-line" style={{ background:'var(--accent-blue)' }}/>
           Compound Risk Score
         </div>
         <div className="legend-item">
-          <div className="legend-dash" style={{ borderColor:'#ff7b72' }}/>
+          <div className="legend-dash" style={{ borderColor:'var(--risk-critical)' }}/>
           Compound Alert (T=42)
         </div>
         <div className="legend-item">
-          <div className="legend-dash" style={{ borderColor:'#d29922' }}/>
+          <div className="legend-dash" style={{ borderColor:'var(--risk-medium)' }}/>
           Baseline/Threshold Breach (T=50)
         </div>
         <div className="legend-item">
-          <div className="legend-line" style={{ background:'rgba(63,185,80,0.4)', height:8, borderRadius:2 }}/>
+          <div className="legend-line" style={{ background:'var(--risk-low-glow)', height:8, borderRadius:2 }}/>
           Lead-time window
         </div>
       </div>
@@ -122,7 +122,7 @@ export default function ComparisonChart({ fullTimeline, currentTick, scenarioInf
               yAxisId="lel"
               domain={[0, 120]}
               tickFormatter={v => `${v}%`}
-              tick={{ fontSize:9, fill:'rgba(230,237,243,0.35)', fontFamily:'JetBrains Mono, monospace' }}
+              tick={{ fontSize:9, fill:'var(--text-muted)', fontFamily:'JetBrains Mono, monospace' }}
               axisLine={false}
               tickLine={false}
               width={38}
@@ -134,40 +134,41 @@ export default function ComparisonChart({ fullTimeline, currentTick, scenarioInf
               orientation="right"
               domain={[0, 100]}
               tickFormatter={v => v}
-              tick={{ fontSize:9, fill:'rgba(96,165,250,0.5)', fontFamily:'JetBrains Mono, monospace' }}
+              tick={{ fontSize:9, fill:'var(--accent-blue)', opacity:0.6, fontFamily:'JetBrains Mono, monospace' }}
               axisLine={false}
               tickLine={false}
               width={30}
             />
 
-            <Tooltip content={<CustomTooltip />} cursor={{ stroke:'rgba(255,255,255,0.1)', strokeWidth:1 }}/>
+            <Tooltip content={<CustomTooltip />} cursor={{ stroke:'rgba(255,255,255,0.08)', strokeWidth:1 }}/>
 
             {/* 100% LEL reference line */}
-            <ReferenceLine yAxisId="lel" y={100} stroke="rgba(210,153,34,0.3)" strokeDasharray="4 4" label={{ value:'100% LEL', fill:'rgba(210,153,34,0.5)', fontSize:9, position:'insideRight' }}/>
+            <ReferenceLine yAxisId="lel" y={100} stroke="var(--risk-medium)" opacity={0.3} strokeDasharray="4 4" label={{ value:'100% LEL', fill:'var(--risk-medium)', opacity:0.6, fontSize:9, position:'insideRight' }}/>
 
             {/* 70% LEL threshold */}
-            <ReferenceLine yAxisId="lel" y={70} stroke="rgba(248,81,73,0.25)" strokeDasharray="4 4" label={{ value:'70% LEL', fill:'rgba(248,81,73,0.4)', fontSize:9, position:'insideRight' }}/>
+            <ReferenceLine yAxisId="lel" y={70} stroke="var(--risk-high)" opacity={0.25} strokeDasharray="4 4" label={{ value:'70% LEL', fill:'var(--risk-high)', opacity:0.5, fontSize:9, position:'insideRight' }}/>
 
             {/* Lead-time shaded region */}
             <ReferenceArea
               yAxisId="lel"
               x1={COMPOUND_TICK}
               x2={BASELINE_TICK}
-              fill="rgba(63,185,80,0.06)"
-              stroke="rgba(63,185,80,0.15)"
-              strokeWidth={1}
+              fill="var(--risk-low-dim)"
+              stroke="var(--risk-low)"
+              strokeWidth={0.5}
+              opacity={0.3}
             />
 
             {/* Compound alert vertical line */}
             <ReferenceLine
               yAxisId="lel"
               x={COMPOUND_TICK}
-              stroke="#ff7b72"
+              stroke="var(--risk-critical)"
               strokeDasharray="5 3"
               strokeWidth={1.5}
               label={{
                 value:`⚠ Compound T=${COMPOUND_TICK}`,
-                fill:'#ff7b72',
+                fill:'var(--risk-critical)',
                 fontSize:9,
                 fontWeight:700,
                 position:'top',
@@ -178,12 +179,12 @@ export default function ComparisonChart({ fullTimeline, currentTick, scenarioInf
             <ReferenceLine
               yAxisId="lel"
               x={BASELINE_TICK}
-              stroke="#d29922"
+              stroke="var(--risk-medium)"
               strokeDasharray="5 3"
               strokeWidth={1.5}
               label={{
                 value:`💥 Breach T=${BASELINE_TICK}`,
-                fill:'#d29922',
+                fill:'var(--risk-medium)',
                 fontSize:9,
                 fontWeight:700,
                 position:'top',
@@ -195,8 +196,9 @@ export default function ComparisonChart({ fullTimeline, currentTick, scenarioInf
               <ReferenceLine
                 yAxisId="lel"
                 x={currentTick}
-                stroke="rgba(56,139,253,0.6)"
-                strokeWidth={1}
+                stroke="var(--accent-blue)"
+                strokeWidth={1.2}
+                opacity={0.6}
               />
             )}
 
@@ -205,10 +207,10 @@ export default function ComparisonChart({ fullTimeline, currentTick, scenarioInf
               yAxisId="lel"
               type="monotone"
               dataKey="incident_zone_lel_pct"
-              stroke="#f59e0b"
-              strokeWidth={2}
+              stroke="var(--risk-medium)"
+              strokeWidth={2.5}
               dot={false}
-              activeDot={{ r:4, fill:'#f59e0b', stroke:'rgba(245,158,11,0.4)', strokeWidth:3 }}
+              activeDot={{ r:5, fill:'var(--risk-medium)', stroke:'var(--risk-medium-glow)', strokeWidth:4 }}
               name="Gas % LEL"
             />
 
@@ -217,13 +219,13 @@ export default function ComparisonChart({ fullTimeline, currentTick, scenarioInf
               yAxisId="score"
               type="monotone"
               dataKey="incident_zone_score"
-              stroke="#60a5fa"
-              strokeWidth={1.5}
+              stroke="var(--accent-blue)"
+              strokeWidth={2}
               dot={false}
               strokeDasharray="none"
-              activeDot={{ r:3, fill:'#60a5fa' }}
+              activeDot={{ r:4, fill:'var(--accent-blue)', stroke:'var(--accent-blue-dim)', strokeWidth:3 }}
               name="Risk Score"
-              opacity={0.7}
+              opacity={0.8}
             />
           </ComposedChart>
         </ResponsiveContainer>
@@ -231,23 +233,23 @@ export default function ComparisonChart({ fullTimeline, currentTick, scenarioInf
 
       {/* Key insight footer */}
       <div style={{
-        padding:'6px 14px',
-        borderTop:'1px solid rgba(255,255,255,0.05)',
+        padding:'8px 14px',
+        borderTop:'1px solid rgba(255,255,255,0.04)',
         fontSize:10,
-        color:'rgba(230,237,243,0.4)',
+        color:'var(--text-muted)',
         display:'flex',
         gap:20,
         flexWrap:'wrap',
       }}>
         <span>
-          <span style={{ color:'#ff7b72', fontWeight:700 }}>Compound system</span>: alerts at T=42
+          <span style={{ color:'var(--risk-critical)', fontWeight:700 }}>Compound system</span>: alerts at T=42
           (gas 55.1% LEL + Hot Work PTW P-1042 + worker Arjun Kumar in zone)
         </span>
         <span>
-          <span style={{ color:'#d29922', fontWeight:700 }}>Single-sensor baseline</span>: fires at T=50 only
+          <span style={{ color:'var(--risk-medium)', fontWeight:700 }}>Single-sensor baseline</span>: fires at T=50 only
           (100% LEL threshold breach — too late)
         </span>
-        <span style={{ color:'#3fb950', fontWeight:700 }}>→ {LEAD_TIME} minutes saved</span>
+        <span style={{ color:'var(--risk-low)', fontWeight:700 }}>→ {LEAD_TIME} minutes saved</span>
       </div>
     </div>
   )

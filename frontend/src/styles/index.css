@@ -9,55 +9,55 @@
 /* ---- CSS Variables ---- */
 :root {
   /* Backgrounds */
-  --bg-root:        #060a10;
-  --bg-surface:     #0b1018;
-  --bg-glass:       rgba(11, 16, 24, 0.75);
-  --bg-glass-light: rgba(255, 255, 255, 0.03);
-  --bg-hover:       rgba(255, 255, 255, 0.05);
+  --bg-root:        #03070d;
+  --bg-surface:     #090d16;
+  --bg-glass:       rgba(9, 13, 22, 0.7);
+  --bg-glass-light: rgba(255, 255, 255, 0.02);
+  --bg-hover:       rgba(255, 255, 255, 0.08);
 
   /* Borders */
-  --border:         rgba(255, 255, 255, 0.07);
-  --border-accent:  rgba(255, 255, 255, 0.14);
-  --border-glow-r:  rgba(248, 81, 73, 0.5);
-  --border-glow-a:  rgba(245, 158, 11, 0.5);
+  --border:         rgba(255, 255, 255, 0.06);
+  --border-accent:  rgba(255, 255, 255, 0.12);
+  --border-glow-r:  rgba(255, 75, 85, 0.6);
+  --border-glow-a:  rgba(251, 191, 36, 0.6);
 
   /* Typography */
-  --text-primary:   #e6edf3;
-  --text-secondary: #8b949e;
-  --text-muted:     #484f58;
-  --font:           'Inter', system-ui, -apple-system, sans-serif;
+  --text-primary:   #f0f6fc;
+  --text-secondary: #c9d1d9;
+  --text-muted:     #7d8590;
+  --font:           'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono:      'JetBrains Mono', 'Fira Code', monospace;
 
   /* Brand / Accent */
-  --accent-blue:    #388bfd;
-  --accent-blue-dim: rgba(56, 139, 253, 0.15);
+  --accent-blue:    #58a6ff;
+  --accent-blue-dim: rgba(88, 166, 255, 0.18);
 
-  /* Risk palette */
-  --risk-low:       #3fb950;
-  --risk-low-dim:   rgba(63, 185, 80, 0.12);
-  --risk-low-glow:  rgba(63, 185, 80, 0.3);
+  /* Risk palette - High Contrast & High Aesthetic Vibrancy */
+  --risk-low:       #4ae37b;
+  --risk-low-dim:   rgba(74, 227, 123, 0.08);
+  --risk-low-glow:  rgba(74, 227, 123, 0.25);
 
-  --risk-medium:    #d29922;
-  --risk-medium-dim: rgba(210, 153, 34, 0.15);
-  --risk-medium-glow: rgba(210, 153, 34, 0.35);
+  --risk-medium:    #fbbf24;
+  --risk-medium-dim: rgba(251, 191, 36, 0.1);
+  --risk-medium-glow: rgba(251, 191, 36, 0.25);
 
-  --risk-high:      #f85149;
-  --risk-high-dim:  rgba(248, 81, 73, 0.18);
-  --risk-high-glow: rgba(248, 81, 73, 0.4);
+  --risk-high:      #ff4b55;
+  --risk-high-dim:  rgba(255, 75, 85, 0.12);
+  --risk-high-glow: rgba(255, 75, 85, 0.35);
 
-  --risk-critical:  #ff7b72;
-  --risk-critical-dim: rgba(255, 123, 114, 0.22);
-  --risk-critical-glow: rgba(255, 123, 114, 0.55);
+  --risk-critical:  #ff6e6e;
+  --risk-critical-dim: rgba(255, 110, 110, 0.16);
+  --risk-critical-glow: rgba(255, 110, 110, 0.45);
 
   /* Spacing */
-  --radius-sm: 6px;
-  --radius:    10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-sm: 8px;
+  --radius:    12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
 
   /* Transitions */
-  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ---- Reset ---- */
