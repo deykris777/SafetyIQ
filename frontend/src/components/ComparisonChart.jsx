@@ -241,7 +241,7 @@ export default function ComparisonChart({ fullTimeline, currentTick, scenarioInf
       }}>
         <span>
           <span style={{ color:'#ff7b72', fontWeight:700 }}>Compound system</span>: alerts at T=42
-          (gas 71% LEL + Hot Work PTW P-1042 + worker Arjun Kumar in zone)
+          (gas 55.1% LEL + Hot Work PTW P-1042 + worker Arjun Kumar in zone)
         </span>
         <span>
           <span style={{ color:'#d29922', fontWeight:700 }}>Single-sensor baseline</span>: fires at T=50 only

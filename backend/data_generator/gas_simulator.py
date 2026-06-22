@@ -1,19 +1,9 @@
 """
-Gas concentration time-series simulator — AI Safety Intelligence Platform.
-
-Generates per-zone gas readings (ppm) over TOTAL_TICKS ticks (1 tick = 1 minute).
-
-Normal zones: Gaussian noise around calibrated baseline (± ~8%).
-Incident zone Z2 (Gas Holder East): scripted linear ramp from T=35 → T=50,
-reaching 100% LEL at T=50 (simulated threshold breach / "danger" moment).
-
-All randomness seeded with SEED=42 for fully deterministic replay.
-The compound-risk engine is expected to flag Z2 at T≈42 (71% LEL),
-8 minutes before the threshold breach — this is the demo's key lead-time metric.
-
-Data disclaimer: readings are synthetically generated per realistic distributions
-derived from DGFASLI/OISD steel plant incident pattern analysis.
-Not real telemetry.
+Gas Sensor Data Simulator for SafetyIQ.
+Generates realistic, physically-consistent gas sensor readings (LEL%, CO ppm, O2%)
+specifically designed to reproduce the Visakhapatnam scenario.
+The compound-risk engine is expected to flag Z2 at T≈42 (55.1% LEL),
+giving ~8 minutes of advance warning before the physical breach at T=50.
 """
 
 import random
@@ -31,7 +21,7 @@ INCIDENT_PEAK_TICK = 50    # 100% LEL reached (threshold breach)
 THRESHOLD_BREACH_TICK = 50 # Used by scenario engine to compute lead time
 
 # Derived expectations (verified in scenario_engine.py)
-EXPECTED_COMPOUND_ALERT_TICK = 42   # ~71% LEL + PTW + worker → compound flag
+EXPECTED_COMPOUND_ALERT_TICK = 42   # ~55.1% LEL + PTW + worker → compound flag
 EXPECTED_LEAD_TIME_MINUTES = THRESHOLD_BREACH_TICK - EXPECTED_COMPOUND_ALERT_TICK  # 8
 
 
